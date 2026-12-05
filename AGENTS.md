@@ -32,7 +32,9 @@ python build.py content/赤壁赋.json --render
 
 `cover` → `quote` → `rows` → `columns` → `hints` → `read` → `table` → `quote` → `ask`
 
-- `hints` 用 `quote` 字段引教材「学习提示」原句，别自己改写
+- 需要用户「看到课本原话」时用 `original`：`text` 逐字照录，`marks` 标关键词组（phrase 必须是子串），
+  页面自动加下划线与 ①②③ 图例；**同一份稿子里原文页与回应页不要重复同一句话**
+- `hints` 用 `quote` 引教材原句，或写 `point` 作自己的概括
 - `read` 是选句精读，配 3 条批注（词 → 解释），是全场最见功力的一页
 - 超过 9 页一定讲不完；要加内容就替换掉 `table` 或 `columns`
 
