@@ -58,6 +58,22 @@ sudo apt install libreoffice-impress poppler-utils fonts-noto-cjk fonts-liberati
 
 ---
 
+## 发布预览版
+
+`make pack` 会把 `out/` 凑成一次可交付的发布：模板 pptx + PDF、示例 pptx + PDF、
+缩略总览 `preview-sheet*.png`、逐页图 `preview-pages.zip`，外加自动生成的 `release-notes.md`
+（页数、单页字数、每页版式与标题都列在里面）。
+
+`make release` = 打包 + 上传，同 tag 反复覆盖，下载地址恒定：
+
+**https://github.com/NecoArc-Chaos/yuwen-deck/releases/tag/preview**
+
+CI 里每次推 `main` 自动跑这一套（PR 只跑测试，不发版）。
+Fork 之后如果也想发，去仓库 Settings → Actions → General 把
+**Workflow permissions** 设成 “Read and write permissions” 即可，不需要额外 token。
+
+---
+
 ## 九种页面版式
 
 | type | 用途 | 必填字段 |
@@ -200,13 +216,16 @@ sudo apt install libreoffice-impress poppler-utils fonts-noto-cjk fonts-liberati
 │   ├── new-deck          # 从模板复制一份内容
 │   ├── ppt2png           # PPTX → 逐页 PNG（预热 + 重试 + 锁）
 │   ├── ppt2pdf           # PPTX → PDF
+│   ├── preview-sheet     # 逐页 PNG → 一张缩略总览（可顺手打 zip）
+│   ├── release-notes     # out/*.report.json → Release 说明
+│   ├── publish-preview   # 发 / 更新 GitHub Release（滚动 tag）
 │   ├── ppt-doctor        # 环境体检
 │   └── _render.sh        # 公共渲染函数
 ├── content/
 │   ├── _template.json    # 九种版式的占位骨架
 │   └── quanxue.json      # 《劝学》完整示例
 ├── docs/                 # 内容格式 / 版式规范 / 讲稿结构
-├── tests/                # 21 项回归测试（不依赖 LibreOffice）
+├── tests/                # 23 项回归测试（不依赖 LibreOffice）
 └── AGENTS.md             # 给 AI 的交接说明
 ```
 
