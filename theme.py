@@ -375,4 +375,7 @@ def render(prs, spec: dict):
         s = BUILDERS[kind](prs, d, pal, {"page": i, "total": len(slides), "meta": meta})
         if kind not in ("cover", "end"):
             _footer(s, pal, i, len(slides), meta.get("title", ""))
+        if d.get("notes"):
+            # 演讲者备注：放映时在「演示者视图」里可见，观众看不到
+            s.notes_slide.notes_text_frame.text = str(d["notes"])
     return prs
