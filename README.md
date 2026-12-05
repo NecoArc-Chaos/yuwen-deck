@@ -68,7 +68,7 @@ sudo apt install libreoffice-impress poppler-utils fonts-noto-cjk fonts-liberati
 
 **https://github.com/NecoArc-Chaos/yuwen-deck/releases/tag/preview**
 
-CI 里每次推 `main` 自动跑这一套（PR 只跑测试，不发版）。
+CI 里每次推 `main` 自动跑这一套（PR 只跑测试，不发版；Actions 页面手动 Run workflow 也会发）。
 Fork 之后如果也想发，去仓库 Settings → Actions → General 把
 **Workflow permissions** 设成 “Read and write permissions” 即可，不需要额外 token。
 
