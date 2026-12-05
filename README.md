@@ -139,7 +139,7 @@ sudo apt install libreoffice-impress poppler-utils fonts-noto-cjk fonts-liberati
 
 ```json
 {
-  "palette": "ink",
+  "palette": "paper",
   "meta": {
     "title": "劝学", "presenter": "李明", "class_name": "高二(3)班",
     "date": "2026-12-08",
@@ -167,6 +167,7 @@ sudo apt install libreoffice-impress poppler-utils fonts-noto-cjk fonts-liberati
 | --- | --- |
 | 越界 | 元素超出画布或压到边距外 |
 | 文字溢出 | 按真实字形度量算出的高度超过文本框 |
+| **压页脚** | 正文块下沿伸进页脚带（6.80 英寸以下），投影时会叠字 |
 | **表格溢出** | 单元格文字放不下该行行高 |
 | 字号过小 | 任何一处低于 24pt（表格里也查） |
 | 文字过密 | 单页超过 220 字 |
@@ -183,8 +184,8 @@ sudo apt install libreoffice-impress poppler-utils fonts-noto-cjk fonts-liberati
 | `paper` | 明亮教室（默认） | 宣纸 `FDFCF7` | 朱砂 `9E2B25` |
 | `ink` | 暗室 / 礼堂 | 墨 `17181B` | 赭 `E08573` |
 
-顶层写 `"palette": "ink"` 整份切换，表格正文底色会跟着走。
-暗底很挑投影仪：教室亮、投影发灰就换回 `paper`。
+顶层写 `"palette": "paper"` 整份切换，表格正文底色会跟着走。
+白底在亮教室最稳，投影偏黄也不发灰；只有拉严窗帘的礼堂才换 `ink`。
 
 ---
 
