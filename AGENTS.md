@@ -28,11 +28,13 @@ python build.py content/赤壁赋.json --render
 - 字词：只选 3–5 个真正会考的（通假、活用、古今异义、一词多义）。
 - 问题：三个里至少一个是评价型（"如果只留一句……你选哪句？"）。
 
-## 页面骨架（8 页，5 分钟）
+## 页面骨架（8–9 页，5–7 分钟）
 
-`cover` → `quote` → `rows` → `hints` → `columns` → `table` → `ask` → `end`
+`cover` → `quote` → `rows` → `columns` → `hints` → `read` → `table` → `quote` → `ask`
 
-不要加第 9、10 页；讲不完。要加内容就替换掉 `table` 或 `columns`。
+- `hints` 用 `quote` 字段引教材「学习提示」原句，别自己改写
+- `read` 是选句精读，配 3 条批注（词 → 解释），是全场最见功力的一页
+- 超过 9 页一定讲不完；要加内容就替换掉 `table` 或 `columns`
 
 ## 字段速查
 
